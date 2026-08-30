@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUST Cover Page Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Times+New+Roman&display=swap" rel="stylesheet">
+  
+  <style>
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+    }
+
+    .a4-preview {
+      width: 210mm;
+      min-height: 297mm;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="bg-teal-800 text-white py-4 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="bg-white p-1 rounded-full w-10 h-10 flex items-center justify-center font-bold text-teal-800 shadow">
+          AUST
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-wide">AUST Cover Page Generator</h1>
+          <p class="text-xs text-teal-200">Ahsanullah University of Science and Technology</p>
+        </div>
+      </div>
+      <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-semibold px-4 py-2 rounded-lg shadow transition flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        Print / Save PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto p-4 lg:p-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Input Form (Left Panel) -->
+    <section class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-fit space-y-5">
+      <h2 class="text-lg font-bold text-slate-800 border-b pb-2 flex items-center gap-2">
+        <span>📝</span> Document & Student Details
+      </h2>
+
+      <!-- Type Select -->
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Submission Type</label>
+        <select id="docType" class="w-full border rounded-lg p-2.5 bg-slate-50 focus:ring-2 focus:ring-teal-600 outline-none">
+          <option value="Lab Report">Lab Report</option>
+          <option value="Assignment">Assignment</option>
+          <option value="Project Report">Project Report</option>
+        </select>
+      </div>
+
+      <!-- Department -->
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Department</label>
+        <select id="dept" class="w-full border rounded-lg p-2.5 bg-slate-50 focus:ring-2 focus:ring-teal-600 outline-none">
+          <option value="Department of Electrical & Electronic Engineering">Electrical & Electronic Engineering (EEE)</option>
+          <option value="Department of Computer Science & Engineering">Computer Science & Engineering (CSE)</option>
+          <option value="Department of Civil Engineering">Civil Engineering (CE)</option>
+          <option value="Department of Mechanical & Production Engineering">Mechanical & Production Engineering (MPE)</option>
+          <option value="Department of Textile Engineering">Textile Engineering (TE)</option>
+          <option value="Department of Architecture">Architecture (ARCH)</option>
+          <option value="Department of Business Administration">Business Administration (School of Business)</option>
+        </select>
+      </div>
+
+      <!-- Course Info -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Course Code</label>
+          <input type="text" id="courseCode" value="EEE 2101" placeholder="e.g. EEE 2101" class="w-full border rounded-lg p-2 bg-slate-50 focus:ring-2 focus:ring-teal-600 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Year / Semester</label>
+          <input type="text" id="semester" value="2nd Year, 1st Semester" placeholder="e.g. 2.1" class="w-full border rounded-lg p-2 bg-slate-50 focus:ring-2 focus:ring-teal-600 outline-none">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Course Title</label>
+        <input type="text" id="courseTitle" value="Electronics I Laboratory" placeholder="e.g. Digital Logic Design" class="w-full border rounded-lg p-2 bg-slate-50 focus:ring-2 focus:ring-teal-600 outline-none">
+      </div>
+
+      <div class="grid grid-cols-3 gap-3" id="expFields">
+        <div class="col-span-1">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Exp / Assign No.</label>
+          <input type="text" id="expNo" value="01" placeholder="01" class="w-full border rounded-lg p-2 bg-slate-50 focus:ring-2 focus:ring-teal-600 outline-none">
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Title / Topic Name</label>
+          <input type="text" id="expName" value="Study of Diode Characteristics" placeholder="Title..." class="w-full border rounded-lg p-2 bg-slate-50 focus:ring-2 focus:ring-teal-600 outline-none">
+        </div>
+      </div>
+
+      <!-- Student Details -->
+      <div class="border-t pt-4 space-y-3">
+        <h3 class="text-sm font-semibold text-slate-700">Student Info</h3>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="col-span-2">
+            <label class="block text-xs text-slate-500 mb-1">Student Name</label>
+            <input type="text" id="stdName" value="Md. Student Name" class="w-full border rounded-lg p-2 bg-slate-50 outline-none focus:ring-2 focus:ring-teal-600">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Student ID</label>
+            <input type="text" id="stdId" value="210105001" class="w-full border rounded-lg p-2 bg-slate-50 outline-none focus:ring-2 focus:ring-teal-600">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Section / Group</label>
+            <input type="text" id="sectionGroup" value="Sec: A | Gr: A1" class="w-full border rounded-lg p-2 bg-slate-50 outline-none focus:ring-2 focus:ring-teal-600">
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Info & Date -->
+      <div class="border-t pt-4 space-y-3">
+        <h3 class="text-sm font-semibold text-slate-700">Teacher & Dates</h3>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Teacher Name</label>
+          <input type="text" id="teacherName" value="Dr. Faculty Name" class="w-full border rounded-lg p-2 bg-slate-50 outline-none focus:ring-2 focus:ring-teal-600">
+        </div>
+        <div>
+          <label class="block text-xs text-slate-500 mb-1">Designation</label>
+          <input type="text" id="teacherDesig" value="Assistant Professor, Dept. of EEE" class="w-full border rounded-lg p-2 bg-slate-50 outline-none focus:ring-2 focus:ring-teal-600">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Date of Performance</label>
+            <input type="text" id="perfDate" value="01-09-2026" class="w-full border rounded-lg p-2 bg-slate-50 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Date of Submission</label>
+            <input type="text" id="subDate" value="08-09-2026" class="w-full border rounded-lg p-2 bg-slate-50 outline-none">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview Panel (Right Panel) -->
+    <section class="lg:col-span-7 flex justify-center overflow-x-auto pb-8">
+      <div id="printArea" class="a4-preview bg-white p-12 border border-slate-300 shadow-xl flex flex-col justify-between text-black relative">
+        
+        <!-- Top Border Frame -->
+        <div class="border-4 border-double border-slate-800 p-8 h-full flex flex-col justify-between">
+          
+          <!-- University Header -->
+          <div class="text-center space-y-3">
+            <!-- University Monogram / Placeholder -->
+            <div class="flex justify-center">
+              <svg class="w-20 h-20 text-teal-900" viewBox="0 0 100 100" fill="currentColor">
+                <circle cx="50" cy="50" r="45" stroke="#004d40" stroke-width="4" fill="none" />
+                <path d="M50 15 L75 35 L75 70 L50 85 L25 70 L25 35 Z" fill="#004d40" opacity="0.15" />
+                <text x="50%" y="45%" text-anchor="middle" font-size="12" font-weight="bold" fill="#004d40">AUST</text>
+                <text x="50%" y="60%" text-anchor="middle" font-size="7" fill="#004d40">ESTD. 1995</text>
+              </svg>
+            </div>
+            
+            <h1 class="text-2xl font-bold tracking-tight uppercase text-slate-900 leading-tight">
+              Ahsanullah University of Science and Technology
+            </h1>
+            <p id="viewDept" class="text-base font-semibold text-slate-700 italic underline decoration-1 underline-offset-4">
+              Department of Electrical & Electronic Engineering
+            </p>
+          </div>
+
+          <!-- Document Title & Topic Banner -->
+          <div class="text-center my-6 space-y-4">
+            <div class="inline-block border-2 border-slate-900 px-6 py-1.5 uppercase tracking-widest text-lg font-bold bg-slate-50" id="viewDocType">
+              Lab Report
+            </div>
+            
+            <div class="space-y-1.5 pt-2">
+              <p class="text-base font-semibold"><span class="font-normal">Course Code:</span> <span id="viewCourseCode">EEE 2101</span></p>
+              <p class="text-base font-semibold"><span class="font-normal">Course Title:</span> <span id="viewCourseTitle">Electronics I Laboratory</span></p>
+              <p class="text-base font-semibold"><span class="font-normal">Year / Semester:</span> <span id="viewSemester">2nd Year, 1st Semester</span></p>
+            </div>
+
+            <div class="border border-slate-400 p-4 bg-slate-50/50 rounded-sm text-left max-w-lg mx-auto mt-4">
+              <p class="font-semibold text-sm">No: <span id="viewExpNo" class="font-normal">01</span></p>
+              <p class="font-semibold text-sm mt-1">Topic: <span id="viewExpName" class="font-normal font-serif">Study of Diode Characteristics</span></p>
+            </div>
+          </div>
+
+          <!-- Submission Details Section -->
+          <div class="grid grid-cols-2 gap-8 text-sm mt-4 pt-4 border-t border-slate-400">
+            <!-- Submitted By -->
+            <div class="space-y-1.5">
+              <p class="font-bold text-base underline mb-2">Submitted By:</p>
+              <p><span class="font-semibold">Name:</span> <span id="viewStdName">Md. Student Name</span></p>
+              <p><span class="font-semibold">ID:</span> <span id="viewStdId">210105001</span></p>
+              <p><span class="font-semibold">Group / Sec:</span> <span id="viewSectionGroup">Sec: A | Gr: A1</span></p>
+            </div>
+
+            <!-- Submitted To -->
+            <div class="space-y-1.5">
+              <p class="font-bold text-base underline mb-2">Submitted To:</p>
+              <p class="font-semibold" id="viewTeacherName">Dr. Faculty Name</p>
+              <p class="text-xs text-slate-700" id="viewTeacherDesig">Assistant Professor, Dept. of EEE</p>
+              <p class="text-xs text-slate-700">Ahsanullah University of Science and Technology</p>
+            </div>
+          </div>
+
+          <!-- Footer Dates -->
+          <div class="flex justify-between items-center text-xs font-semibold pt-6 border-t border-slate-300 mt-6">
+            <p>Performance Date: <span id="viewPerfDate" class="font-normal">01-09-2026</span></p>
+            <p>Submission Date: <span id="viewSubDate" class="font-normal">08-09-2026</span></p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Realtime Binding Logic -->
+  <script>
+    const inputs = [
+      ['docType', 'viewDocType'],
+      ['dept', 'viewDept'],
+      ['courseCode', 'viewCourseCode'],
+      ['courseTitle', 'viewCourseTitle'],
+      ['semester', 'viewSemester'],
+      ['expNo', 'viewExpNo'],
+      ['expName', 'viewExpName'],
+      ['stdName', 'viewStdName'],
+      ['stdId', 'viewStdId'],
+      ['sectionGroup', 'viewSectionGroup'],
+      ['teacherName', 'viewTeacherName'],
+      ['teacherDesig', 'viewTeacherDesig'],
+      ['perfDate', 'viewPerfDate'],
+      ['subDate', 'viewSubDate']
+    ];
+
+    inputs.forEach(([inputId, viewId]) => {
+      const el = document.getElementById(inputId);
+      const viewEl = document.getElementById(viewId);
+      
+      el.addEventListener('input', () => {
+        viewEl.textContent = el.value;
+      });
+      el.addEventListener('change', () => {
+        viewEl.textContent = el.value;
+      });
+    });
+  </script>
+</body>
+</html>
